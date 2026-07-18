@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  /* ---- Brand ---- */
+  --primary:#17A673;
+  --primary-dark:#0F8A5F;
+  --primary-light:#E4F7EF;
+  --accent:#6C63F2;
+  --accent-light:#EEEDFD;
+  --danger:#E5484D;
+  --danger-light:#FCE6E7;
+  --warning:#D98B2B;
+  --warning-light:#FBF0DF;
+
+  /* ---- Surfaces (light theme default) ---- */
+  --bg:#F5F6F8;
+  --sidebar-bg:#0E1420;
+  --sidebar-bg-hover:#171F30;
+  --surface:#FFFFFF;
+  --surface-alt:#FBFBFC;
+  --border:#E7E9ED;
+  --border-soft:#F0F1F4;
+
+  /* ---- Text ---- */
+  --text:#12151C;
+  --text-muted:#6B7280;
+  --text-faint:#9AA1AC;
+  --text-on-dark:#F4F5F7;
+  --text-on-dark-muted:#9AA6B8;
+
+  /* ---- Category colors ---- */
+  --cat-food:#F2994A;
+  --cat-shopping:#EB5757;
+  --cat-travel:#2F80ED;
+  --cat-rent:#9B51E0;
+  --cat-medical:#EB5B8E;
+  --cat-entertainment:#F2C94C;
+  --cat-bills:#56CCF2;
+  --cat-education:#6FCF97;
+  --cat-investment:#17A673;
+  --cat-other:#8C96A6;
+
+  /* ---- Type ---- */
+  --font-display:'Sora', system-ui, sans-serif;
+  --font-body:'Inter', system-ui, sans-serif;
+  --font-mono:'JetBrains Mono', 'SFMono-Regular', monospace;
+
+  /* ---- Shape / elevation ---- */
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:20px;
+  --radius-xl:28px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06);
+  --shadow-md:0 4px 14px rgba(16,24,40,.08);
+  --shadow-lg:0 16px 40px rgba(16,24,40,.12);
+  --shadow-glow:0 0 0 4px rgba(23,166,115,.14);
+
+  /* ---- Layout ---- */
+  --sidebar-w:250px;
+  --sidebar-w-collapsed:78px;
+  --topbar-h:72px;
+  --transition:.22s cubic-bezier(.4,0,.2,1);
+}
+
+[data-theme="dark"]{
+  --bg:#0B0E14;
+  --sidebar-bg:#05070B;
+  --sidebar-bg-hover:#10141C;
+  --surface:#12161F;
+  --surface-alt:#161B26;
+  --border:#232937;
+  --border-soft:#1B212C;
+
+  --text:#EEF0F4;
+  --text-muted:#9AA1AC;
+  --text-faint:#6B7280;
+
+  --primary-light:#0F2A22;
+  --accent-light:#1D1B36;
+  --danger-light:#301618;
+  --warning-light:#2E2413;
+
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 4px 18px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 48px rgba(0,0,0,.5);
+}

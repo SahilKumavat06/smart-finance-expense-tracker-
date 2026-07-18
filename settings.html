@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Settings · Smart Expense Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader-ring"></div>
+  <div class="loader-brand">Smart<span>Expense</span></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-dot"><i class="fa-solid fa-wallet"></i></div>
+      <span>Smart<span style="color:var(--primary)">Expense</span></span>
+      <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="fa-solid fa-angles-left"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a href="dashboard.html" data-page="dashboard.html"><i class="fa-solid fa-chart-pie"></i><span class="nav-text">Dashboard</span></a>
+      <a href="add-expense.html" data-page="add-expense.html"><i class="fa-solid fa-circle-plus"></i><span class="nav-text">Add Expense</span></a>
+      <a href="history.html" data-page="history.html"><i class="fa-solid fa-clock-rotate-left"></i><span class="nav-text">History</span></a>
+      <a href="analytics.html" data-page="analytics.html"><i class="fa-solid fa-chart-column"></i><span class="nav-text">Analytics</span></a>
+      <a href="report.html" data-page="report.html"><i class="fa-solid fa-file-invoice"></i><span class="nav-text">Report</span></a>
+      <div class="nav-label">Account</div>
+      <a href="settings.html" data-page="settings.html"><i class="fa-solid fa-gear"></i><span class="nav-text">Settings</span></a>
+      <a href="about.html" data-page="about.html"><i class="fa-solid fa-circle-info"></i><span class="nav-text">About</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="dropdown">
+        <div class="sidebar-user" id="sidebarUser">
+          <div class="avatar" id="sidebarAvatar">--</div>
+          <div class="sidebar-user-info"><strong id="sidebarUserName">&nbsp;</strong><small id="sidebarUserEmail">&nbsp;</small></div>
+        </div>
+        <div class="dropdown-menu" id="sidebarUserMenu" style="bottom:100%;top:auto">
+          <a href="settings.html"><i class="fa-solid fa-user-pen"></i> Edit profile</a>
+          <div class="dropdown-divider"></div>
+          <button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="topbar-menu-btn icon-btn" id="topbarMenuBtn"><i class="fa-solid fa-bars"></i></button>
+      <div><h1 id="topbarTitle">Settings</h1><div class="topbar-sub" id="topbarSub"></div></div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="grid grid-2">
+        <div>
+          <div class="card anim-fade-up" style="margin-bottom:20px">
+            <div class="card-head"><h3>Profile</h3><p>Your account details</p></div>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+              <div class="avatar" id="settingsAvatar" style="width:56px;height:56px;font-size:1.2rem">--</div>
+              <div><strong id="settingsUserNameDisplay"></strong></div>
+            </div>
+            <form id="profileForm">
+              <div class="form-group"><label for="pfName">Full name</label><input type="text" id="pfName" name="name" required><div class="field-error"></div></div>
+              <div class="form-group"><label for="pfEmail">Email address</label><input type="email" id="pfEmail" name="email" disabled style="opacity:.65"></div>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save profile</button>
+            </form>
+          </div>
+
+          <div class="card anim-fade-up">
+            <div class="card-head"><h3>This month's income &amp; budget</h3><p id="budgetSettingsMonth"></p></div>
+            <form id="budgetSettingsForm">
+              <div class="form-row">
+                <div class="form-group"><label for="bsIncome">Monthly income</label><div class="currency-prefix"><input type="number" id="bsIncome" name="income" min="0" required></div><div class="field-error"></div></div>
+                <div class="form-group"><label for="bsBudget">Monthly budget</label><div class="currency-prefix"><input type="number" id="bsBudget" name="budget" min="0" required></div><div class="field-error"></div></div>
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Update budget</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="card anim-fade-up" style="margin-bottom:20px">
+            <div class="card-head"><h3>Appearance</h3><p>Choose how Smart Expense looks</p></div>
+            <div style="display:flex;gap:14px">
+              <label style="flex:1;border:1.5px solid var(--border);border-radius:var(--radius-md);padding:16px;cursor:pointer;text-align:center">
+                <input type="radio" name="themeChoice" value="light" style="margin-bottom:8px">
+                <div><i class="fa-solid fa-sun" style="font-size:1.4rem;color:var(--warning)"></i></div>
+                <div style="margin-top:6px;font-weight:600;font-size:.85rem">Light mode</div>
+              </label>
+              <label style="flex:1;border:1.5px solid var(--border);border-radius:var(--radius-md);padding:16px;cursor:pointer;text-align:center">
+                <input type="radio" name="themeChoice" value="dark" style="margin-bottom:8px">
+                <div><i class="fa-solid fa-moon" style="font-size:1.4rem;color:var(--accent)"></i></div>
+                <div style="margin-top:6px;font-weight:600;font-size:.85rem">Dark mode</div>
+              </label>
+            </div>
+          </div>
+
+          <div class="card anim-fade-up">
+            <div class="card-head"><h3>Data</h3><p>Export or clear your locally stored data</p></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <button class="btn btn-secondary" id="exportDataBtn"><i class="fa-solid fa-download"></i> Export all data (CSV)</button>
+              <button class="btn btn-danger" id="resetDataBtn"><i class="fa-solid fa-trash"></i> Reset all expense data</button>
+            </div>
+            <p class="hint" style="margin-top:12px">All data is stored only in this browser's local storage — nothing leaves your device.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/settings.js"></script>
+<script>
+  initShell('Settings', 'Manage your profile, budget and preferences');
+  if(CURRENT_USER){
+    document.getElementById('settingsUserNameDisplay').textContent = CURRENT_USER.name;
+    initSettingsPage();
+  }
+</script>
+</body>
+</html>

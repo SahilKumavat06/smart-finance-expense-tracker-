@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Report · Smart Expense Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader-ring"></div>
+  <div class="loader-brand">Smart<span>Expense</span></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar no-print" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-dot"><i class="fa-solid fa-wallet"></i></div>
+      <span>Smart<span style="color:var(--primary)">Expense</span></span>
+      <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="fa-solid fa-angles-left"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a href="dashboard.html" data-page="dashboard.html"><i class="fa-solid fa-chart-pie"></i><span class="nav-text">Dashboard</span></a>
+      <a href="add-expense.html" data-page="add-expense.html"><i class="fa-solid fa-circle-plus"></i><span class="nav-text">Add Expense</span></a>
+      <a href="history.html" data-page="history.html"><i class="fa-solid fa-clock-rotate-left"></i><span class="nav-text">History</span></a>
+      <a href="analytics.html" data-page="analytics.html"><i class="fa-solid fa-chart-column"></i><span class="nav-text">Analytics</span></a>
+      <a href="report.html" data-page="report.html"><i class="fa-solid fa-file-invoice"></i><span class="nav-text">Report</span></a>
+      <div class="nav-label">Account</div>
+      <a href="settings.html" data-page="settings.html"><i class="fa-solid fa-gear"></i><span class="nav-text">Settings</span></a>
+      <a href="about.html" data-page="about.html"><i class="fa-solid fa-circle-info"></i><span class="nav-text">About</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="dropdown">
+        <div class="sidebar-user" id="sidebarUser">
+          <div class="avatar" id="sidebarAvatar">--</div>
+          <div class="sidebar-user-info"><strong id="sidebarUserName">&nbsp;</strong><small id="sidebarUserEmail">&nbsp;</small></div>
+        </div>
+        <div class="dropdown-menu" id="sidebarUserMenu" style="bottom:100%;top:auto">
+          <a href="settings.html"><i class="fa-solid fa-user-pen"></i> Edit profile</a>
+          <div class="dropdown-divider"></div>
+          <button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar no-print">
+      <button class="topbar-menu-btn icon-btn" id="topbarMenuBtn"><i class="fa-solid fa-bars"></i></button>
+      <div><h1 id="topbarTitle">Report</h1><div class="topbar-sub" id="topbarSub"></div></div>
+      <div class="topbar-right">
+        <select id="repMonthSelect" style="padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)"></select>
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="repEmptyState" class="card empty-state" style="display:none">
+        <i class="fa-solid fa-file-circle-question"></i>
+        <h4>No data to report yet</h4>
+        <p>Add some expenses for this month to generate a full report.</p>
+      </div>
+
+      <div id="repContent" style="display:none">
+        <div class="card anim-fade-up no-print" style="margin-bottom:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div><h2 style="font-size:1.1rem">Monthly report — <span id="repMonthTitle"></span></h2><p style="color:var(--text-muted);font-size:.85rem">Auto-generated summary of income, spending and budget performance</p></div>
+          <div style="margin-left:auto;display:flex;gap:10px">
+            <button class="btn btn-secondary" id="exportCsvBtn"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+            <button class="btn btn-primary" id="printReportBtn"><i class="fa-solid fa-print"></i> Print report</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:8px;text-align:center;display:none" id="printHeader">
+          <h1>Smart Expense Tracker — Monthly Report</h1>
+          <p id="printMonthTitle"></p>
+        </div>
+
+        <div class="grid grid-4 stagger" id="repGrid" style="margin-bottom:22px"></div>
+
+        <div class="card anim-fade-up">
+          <div class="card-head"><h3>Category breakdown</h3><p>Full spending split for the month</p></div>
+          <div id="repCatBreakdown"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/report.js"></script>
+<script>
+  initShell('Report', 'A full monthly summary, ready to print or export');
+  if(CURRENT_USER) initReportPage();
+</script>
+</body>
+</html>

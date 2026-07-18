@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About · Smart Expense Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader-ring"></div>
+  <div class="loader-brand">Smart<span>Expense</span></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-dot"><i class="fa-solid fa-wallet"></i></div>
+      <span>Smart<span style="color:var(--primary)">Expense</span></span>
+      <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="fa-solid fa-angles-left"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a href="dashboard.html" data-page="dashboard.html"><i class="fa-solid fa-chart-pie"></i><span class="nav-text">Dashboard</span></a>
+      <a href="add-expense.html" data-page="add-expense.html"><i class="fa-solid fa-circle-plus"></i><span class="nav-text">Add Expense</span></a>
+      <a href="history.html" data-page="history.html"><i class="fa-solid fa-clock-rotate-left"></i><span class="nav-text">History</span></a>
+      <a href="analytics.html" data-page="analytics.html"><i class="fa-solid fa-chart-column"></i><span class="nav-text">Analytics</span></a>
+      <a href="report.html" data-page="report.html"><i class="fa-solid fa-file-invoice"></i><span class="nav-text">Report</span></a>
+      <div class="nav-label">Account</div>
+      <a href="settings.html" data-page="settings.html"><i class="fa-solid fa-gear"></i><span class="nav-text">Settings</span></a>
+      <a href="about.html" data-page="about.html"><i class="fa-solid fa-circle-info"></i><span class="nav-text">About</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="dropdown">
+        <div class="sidebar-user" id="sidebarUser">
+          <div class="avatar" id="sidebarAvatar">--</div>
+          <div class="sidebar-user-info"><strong id="sidebarUserName">&nbsp;</strong><small id="sidebarUserEmail">&nbsp;</small></div>
+        </div>
+        <div class="dropdown-menu" id="sidebarUserMenu" style="bottom:100%;top:auto">
+          <a href="settings.html"><i class="fa-solid fa-user-pen"></i> Edit profile</a>
+          <div class="dropdown-divider"></div>
+          <button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="topbar-menu-btn icon-btn" id="topbarMenuBtn"><i class="fa-solid fa-bars"></i></button>
+      <div><h1 id="topbarTitle">About</h1><div class="topbar-sub" id="topbarSub"></div></div>
+    </header>
+
+    <main class="content">
+      <div class="card anim-fade-up" style="max-width:720px;margin:0 auto;text-align:center;padding:44px 30px">
+        <div class="logo-dot" style="width:56px;height:56px;border-radius:16px;margin:0 auto 18px;font-size:1.4rem"><i class="fa-solid fa-wallet"></i></div>
+        <h2 style="font-size:1.5rem;margin-bottom:8px">Smart Expense Tracker</h2>
+        <p style="color:var(--text-muted);max-width:480px;margin:0 auto 22px">
+          A personal finance companion that automatically calculates your balance, budget usage and savings the moment you log an expense — no spreadsheets, no manual math.
+        </p>
+        <div class="grid grid-3" style="text-align:left;margin-top:20px">
+          <div class="stat-card"><div class="stat-icon" style="margin-bottom:10px"><i class="fa-solid fa-bolt"></i></div><strong>Instant calculations</strong><p style="color:var(--text-muted);font-size:.82rem;margin-top:6px">Every figure on your dashboard updates the moment you save an expense.</p></div>
+          <div class="stat-card"><div class="stat-icon" style="margin-bottom:10px;--stat-color:var(--accent);--stat-color-light:var(--accent-light)"><i class="fa-solid fa-shield-halved"></i></div><strong>Fully private</strong><p style="color:var(--text-muted);font-size:.82rem;margin-top:6px">All data lives in your browser's local storage. Nothing is sent to a server.</p></div>
+          <div class="stat-card"><div class="stat-icon" style="margin-bottom:10px;--stat-color:var(--warning);--stat-color-light:var(--warning-light)"><i class="fa-solid fa-chart-line"></i></div><strong>Month-by-month history</strong><p style="color:var(--text-muted);font-size:.82rem;margin-top:6px">Every month is saved separately, so you can always compare and look back.</p></div>
+        </div>
+      </div>
+      <footer class="about-foot">Built with HTML, CSS &amp; vanilla JavaScript. Version 1.0.</footer>
+    </main>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  initShell('About', 'What Smart Expense Tracker is all about');
+</script>
+</body>
+</html>
